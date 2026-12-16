@@ -1,11 +1,11 @@
-<script></script>
+<script setup></script>
+
 
 <template>
-  <div> 你好
-
-    <el-button type="primary">primary</el-button>
-  </div>
+  <!-- 一级路由出口组件 -->
+  <RouterView />
 </template>
+
 
 <style>
 </style>
