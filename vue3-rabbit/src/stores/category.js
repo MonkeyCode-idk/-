@@ -9,7 +9,7 @@ export const useCategoryStore = defineStore('category', () => {
     // active 获取导航数据的方法
     const getCategory = async () => {
         const res = await getCategoryAPI()
-        console.log(res);
+        console.log('导航列表数据', res);
         categoryList.value = res.data.result
     }
 
