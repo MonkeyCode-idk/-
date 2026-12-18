@@ -6,7 +6,7 @@ const bannerList = ref([])
 
 const getBanner = async () => {
     const res = await getBannerAPI()
-    console.log(res);
+    console.log('轮播图', res);
     bannerList.value = res.data.result
     // console.log(bannerList.value);
 
