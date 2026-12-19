@@ -1,46 +1,10 @@
 <script setup>
-import { getCategoryAPI } from '@/apis/category';
-import { getBannerAPI } from '@/apis/home';
-import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
 import GoodsItem from '../Home/components/GoodsItem.vue';
-import { onBeforeRouteUpdate } from 'vue-router';
-// 获取数据
-const categoryData = ref({})
-const route = useRoute()
-const getCategory = async (id = route.params.id) => {
-    const res = await getCategoryAPI(id)
-    console.log('面包屑', res.data.result);
-    categoryData.value = res.data.result
-    // console.log(categoryData.value);
+import { useBanner } from './composables/useBanner.js';
+import { useCategory } from './composables/useCategory.js';
+const { bannerList } = useBanner()
+const { categoryData } = useCategory()
 
-}
-
-onMounted(() => getCategory())
-
-// 目标：路由参数变化的时候，可以把分类数据接口重新发送
-onBeforeRouteUpdate((to) => {
-    console.log('路由变化了');
-    // 存在问题：使用最新的路由参数请求最新的分类数据
-    // console.log(to);
-    getCategory(to.params.id)
-})
-// 获取bannner
-const bannerList = ref([])
-
-const getBanner = async () => {
-    const res = await getBannerAPI({
-        distributionSite: '2'
-    })
-    console.log('轮播图', res);
-    bannerList.value = res.data.result
-    // console.log(bannerList.value);
-
-}
-
-onMounted(() => {
-    getBanner()
-})
 </script>
 
 <template>
@@ -65,7 +29,7 @@ onMounted(() => {
                 <h3>全部分类</h3>
                 <ul>
                     <li v-for="i in categoryData.children" :key="i.id">
-                        <RouterLink to="/">
+                        <RouterLink :to="`/category/sub/${i.id}`">
                             <img :src="i.picture" />
                             <p>{{ i.name }}</p>
                         </RouterLink>
