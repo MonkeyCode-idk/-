@@ -1,7 +1,8 @@
 <script setup>
-import { getCategoryFilterAPI } from '@/apis/category';
+import { getCategoryFilterAPI, getSubCategoryAPI } from '@/apis/category';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import GoodsItem from '../Home/components/GoodsItem.vue';
 // 获取面包屑导航数据
 const categoryData = ref({})
 const route = useRoute()
@@ -9,12 +10,27 @@ const getCategoryData = async () => {
     const res = await getCategoryFilterAPI(route.params.id)
     // console.log(res);
     categoryData.value = res.data.result
-
-
 }
 onMounted(() => {
     getCategoryData()
 })
+
+// 获取基础列表数据渲染
+const goodsList = ref([])
+const reqData = ref({
+    categoryId: route.params.id,
+    page: 1,
+    pageSize: 20,
+    sortField: 'publishTime'
+})
+const getGoodsList = async () => {
+    const res = await getSubCategoryAPI(reqData.value)
+    // console.log(res);
+    goodsList.value = res.data.result.items
+
+}
+
+onMounted(() => { getGoodsList() })
 </script>
 
 <template>
@@ -36,6 +52,7 @@ onMounted(() => {
             </el-tabs>
             <div class="body">
                 <!-- 商品列表-->
+                <GoodsItem v-for="goods in goodsList" :good="goods" :key="goods.id"></GoodsItem>
             </div>
         </div>
     </div>
